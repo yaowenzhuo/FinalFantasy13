@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最终幻想XIII 深度解读</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+        <div class="header-content">
+            <h1 class="site-title">最终幻想XIII 深度解读</h1>
+            <div class="header-controls">
+                <input type="text" id="search-input" class="search-box" placeholder="搜索章节...">
+                <button id="font-size-toggle" class="control-btn" title="字体大小">
+                    <span class="icon">A</span>
+                </button>
+                <button id="view-mode-toggle" class="control-btn" title="切换视图模式">
+                    <span class="icon">💻</span>
+                </button>
+                <button id="theme-toggle" class="control-btn" title="切换主题">
+                    <span class="icon">🌓</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 左侧目录 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-title">目录</h3>
+                <button id="sidebar-close" class="sidebar-close-btn">✕</button>
+            </div>
+            <nav id="toc" class="table-of-contents">
+                <!-- 目录将由 JavaScript 动态生成 -->
+            </nav>
+        </aside>
+
+        <!-- 目录切换按钮（移动端） -->
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="目录">
+            <span class="sidebar-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- 右侧正文区 -->
+        <main class="content-area">
+            <article id="article-content">
+                <!-- 内容将由 JavaScript 动态生成 -->
+            </article>
+        </main>
+    </div>
+
+    <!-- 字号设置弹窗 -->
+    <div id="font-settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>字号设置</h3>
+                <button id="modal-close" class="modal-close-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="font-size-option">
+                    <label>
+                        <input type="radio" name="font-size" value="12" />
+                        <span>12px - 极小</span>
+                    </label>
+                </div>
+                <div class="font-size-option">
+                    <label>
+                        <input type="radio" name="font-size" value="14" />
+                        <span>14px - 小</span>
+                    </label>
+                </div>
+                <div class="font-size-option">
+                    <label>
+                        <input type="radio" name="font-size" value="16" checked />
+                        <span>16px - 中（默认）</span>
+                    </label>
+                </div>
+                <div class="font-size-option">
+                    <label>
+                        <input type="radio" name="font-size" value="18" />
+                        <span>18px - 大</span>
+                    </label>
+                </div>
+                <div class="font-size-option">
+                    <label>
+                        <input type="radio" name="font-size" value="20" />
+                        <span>20px - 极大</span>
+                    </label>
+                </div>
+                <div class="font-size-option">
+                    <label>
+                        <input type="radio" name="font-size" value="22" />
+                        <span>22px - 超大</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="content/chapters.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
